@@ -79,6 +79,9 @@ await runBars({
     }
 
     // Close down 0.12% from the reference: buy the sleeve back.
+    // Weight-cap note: a sleeve buy spends at most the cash on hand, and
+    // the held value plus that spend can never exceed equity (cash +
+    // held value), so the 100% max-weight cap cannot reject it.
     if (lastClose <= refClose * (1 - DN_BPS / 10000) && state.cash >= sleeveUnits) {
       orders.push({ side: 'buy', symbol, notional_quote_units: sleeveUnits, max_slippage_bps: MAX_SLIPPAGE_BPS });
       refClose = lastClose;
